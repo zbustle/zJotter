@@ -1,0 +1,319 @@
+/**
+ * @file src/renderer/assets/styles/index.css
+ * @description 全局样式入口
+ *
+ * 导入 Tailwind CSS 基础层，定义全局样式和 CSS 变量。
+ * 主题颜色变量由 theme-manager.ts 动态注入。
+ *
+ * @author zJotter zBustle
+ * @created 2026-02-09
+ */
+
+/* Tailwind CSS 基础层 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== 全局基础样式 ==================== */
+
+@layer base {
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--text-muted);
+    border-radius: 3px;
+    opacity: 0.5;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    opacity: 1;
+  }
+
+  .titlebar-drag {
+    -webkit-app-region: drag;
+  }
+
+  .titlebar-no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+/* ==================== 编辑器样式 ==================== */
+
+@layer components {
+  .milkdown-editor {
+    @apply h-full w-full outline-none;
+    font-size: var(--editor-font-size, 15px);
+    font-family: var(--editor-font-family, system-ui), -apple-system, sans-serif;
+    line-height: 1.75;
+  }
+
+  .milkdown-editor .editor {
+    @apply h-full w-full outline-none;
+    min-height: 100%;
+  }
+
+  .milkdown-editor .ProseMirror {
+    @apply h-full w-full outline-none;
+    min-height: 100%;
+  }
+
+  .milkdown-editor .ProseMirror > * + * {
+    margin-top: 0.5em;
+  }
+
+  .milkdown-editor h1 {
+    font-size: 1.75em;
+    font-weight: 700;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    color: var(--text-primary);
+  }
+
+  .milkdown-editor h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-top: 0.8em;
+    margin-bottom: 0.4em;
+    color: var(--text-primary);
+  }
+
+  .milkdown-editor h3 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-top: 0.6em;
+    margin-bottom: 0.3em;
+    color: var(--text-primary);
+  }
+
+  .milkdown-editor h4, .milkdown-editor h5, .milkdown-editor h6 {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin-top: 0.5em;
+    margin-bottom: 0.25em;
+    color: var(--text-primary);
+  }
+
+  .milkdown-editor p {
+    margin: 0.25em 0;
+  }
+
+  .milkdown-editor pre {
+    background-color: var(--bg-secondary);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    margin: 0.5em 0;
+  }
+
+  .milkdown-editor code {
+    background-color: var(--bg-secondary);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.9em;
+  }
+
+  .milkdown-editor pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  /* ---- 代码语法高亮 (Prism token 样式) ---- */
+
+  /* 浅色主题 */
+  [data-theme-type="light"] .milkdown-editor pre .token.comment,
+  [data-theme-type="light"] .milkdown-editor pre .token.prolog,
+  [data-theme-type="light"] .milkdown-editor pre .token.doctype,
+  [data-theme-type="light"] .milkdown-editor pre .token.cdata {
+    color: #6a737d;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.punctuation {
+    color: #24292e;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.property,
+  [data-theme-type="light"] .milkdown-editor pre .token.tag,
+  [data-theme-type="light"] .milkdown-editor pre .token.boolean,
+  [data-theme-type="light"] .milkdown-editor pre .token.number,
+  [data-theme-type="light"] .milkdown-editor pre .token.constant,
+  [data-theme-type="light"] .milkdown-editor pre .token.symbol,
+  [data-theme-type="light"] .milkdown-editor pre .token.deleted {
+    color: #d73a49;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.selector,
+  [data-theme-type="light"] .milkdown-editor pre .token.attr-name,
+  [data-theme-type="light"] .milkdown-editor pre .token.string,
+  [data-theme-type="light"] .milkdown-editor pre .token.char,
+  [data-theme-type="light"] .milkdown-editor pre .token.builtin,
+  [data-theme-type="light"] .milkdown-editor pre .token.inserted {
+    color: #22863a;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.operator,
+  [data-theme-type="light"] .milkdown-editor pre .token.entity,
+  [data-theme-type="light"] .milkdown-editor pre .token.url {
+    color: #d73a49;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.atrule,
+  [data-theme-type="light"] .milkdown-editor pre .token.attr-value,
+  [data-theme-type="light"] .milkdown-editor pre .token.keyword {
+    color: #6f42c1;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.function,
+  [data-theme-type="light"] .milkdown-editor pre .token.class-name {
+    color: #005cc5;
+  }
+  [data-theme-type="light"] .milkdown-editor pre .token.regex,
+  [data-theme-type="light"] .milkdown-editor pre .token.important,
+  [data-theme-type="light"] .milkdown-editor pre .token.variable {
+    color: #e36209;
+  }
+
+  /* 深色主题 */
+  [data-theme-type="dark"] .milkdown-editor pre .token.comment,
+  [data-theme-type="dark"] .milkdown-editor pre .token.prolog,
+  [data-theme-type="dark"] .milkdown-editor pre .token.doctype,
+  [data-theme-type="dark"] .milkdown-editor pre .token.cdata {
+    color: #6a9955;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.punctuation {
+    color: #d4d4d4;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.property,
+  [data-theme-type="dark"] .milkdown-editor pre .token.tag,
+  [data-theme-type="dark"] .milkdown-editor pre .token.boolean,
+  [data-theme-type="dark"] .milkdown-editor pre .token.number,
+  [data-theme-type="dark"] .milkdown-editor pre .token.constant,
+  [data-theme-type="dark"] .milkdown-editor pre .token.symbol,
+  [data-theme-type="dark"] .milkdown-editor pre .token.deleted {
+    color: #f78c6c;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.selector,
+  [data-theme-type="dark"] .milkdown-editor pre .token.attr-name,
+  [data-theme-type="dark"] .milkdown-editor pre .token.string,
+  [data-theme-type="dark"] .milkdown-editor pre .token.char,
+  [data-theme-type="dark"] .milkdown-editor pre .token.builtin,
+  [data-theme-type="dark"] .milkdown-editor pre .token.inserted {
+    color: #c3e88d;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.operator,
+  [data-theme-type="dark"] .milkdown-editor pre .token.entity,
+  [data-theme-type="dark"] .milkdown-editor pre .token.url {
+    color: #89ddff;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.atrule,
+  [data-theme-type="dark"] .milkdown-editor pre .token.attr-value,
+  [data-theme-type="dark"] .milkdown-editor pre .token.keyword {
+    color: #c792ea;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.function,
+  [data-theme-type="dark"] .milkdown-editor pre .token.class-name {
+    color: #82aaff;
+  }
+  [data-theme-type="dark"] .milkdown-editor pre .token.regex,
+  [data-theme-type="dark"] .milkdown-editor pre .token.important,
+  [data-theme-type="dark"] .milkdown-editor pre .token.variable {
+    color: #f78c6c;
+  }
+
+  /* 行内代码样式增强 */
+  .milkdown-editor :not(pre) > code {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .milkdown-editor blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    color: var(--text-secondary);
+    margin: 0.5em 0;
+  }
+
+  .milkdown-editor a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .milkdown-editor ul, .milkdown-editor ol {
+    padding-left: 1.5em;
+    margin: 0.25em 0;
+  }
+
+  .milkdown-editor ul {
+    list-style-type: disc;
+  }
+
+  .milkdown-editor ol {
+    list-style-type: decimal;
+  }
+
+  .milkdown-editor li {
+    margin: 0.15em 0;
+  }
+
+  .milkdown-editor li > p {
+    margin: 0;
+  }
+
+  .milkdown-editor hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1em 0;
+  }
+
+  .milkdown-editor table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.5em 0;
+  }
+
+  .milkdown-editor th, .milkdown-editor td {
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    text-align: left;
+  }
+
+  .milkdown-editor th {
+    background-color: var(--bg-secondary);
+    font-weight: 600;
+  }
+
+  .milkdown-editor img {
+    max-width: 100%;
+    border-radius: 4px;
+  }
+
+  .milkdown-editor input[type="checkbox"] {
+    margin-right: 6px;
+    accent-color: var(--accent);
+  }
+
+  .milkdown-editor strong {
+    font-weight: 700;
+  }
+
+  .milkdown-editor em {
+    font-style: italic;
+  }
+
+  .milkdown-editor del {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+}

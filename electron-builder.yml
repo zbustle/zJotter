@@ -1,0 +1,45 @@
+# zJotter Markdown 桌面应用打包配置
+# 使用 electron-builder 进行跨平台打包
+
+appId: com.zjotter.app
+productName: zJotter
+copyright: Copyright © 2026 zJotter zBustle
+
+electronDist: node_modules/electron/dist
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - out/**/*
+  - resources/**/*
+
+asarUnpack:
+  - "**/*.node"
+
+# macOS 打包配置
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+
+# Windows 打包配置
+win:
+  target:
+    - nsis
+    - portable
+
+# Linux 打包配置
+linux:
+  category: Office
+  target:
+    - AppImage
+    - deb
+
+# NSIS 安装程序配置（Windows）
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
